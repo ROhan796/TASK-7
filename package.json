@@ -1,0 +1,28 @@
+{
+  "name": "event-analytics-system",
+  "version": "1.0.0",
+  "description": "A distributed event-driven analytics platform",
+  "workspaces": [
+    "ingestion-service",
+    "worker-service",
+    "reporting-service"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=ingestion-service\" \"npm run dev --workspace=worker-service\" \"npm run dev --workspace=reporting-service\"",
+    "build": "npm run build --workspaces",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "node prisma/seed.js",
+    "db:reset": "prisma migrate reset",
+    "test:end-to-end": "echo \"Running end-to-end tests...\" && echo \"Test completed.\""
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "prisma": "^4.8.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^4.8.0"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  }
+}

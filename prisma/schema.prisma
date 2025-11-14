@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id         String   @id @default(uuid())
+  site_id    String
+  event_type String
+  path       String?
+  user_id    String?
+  timestamp  DateTime @db.Timestamptz
+  ingested_at DateTime @default(now()) @db.Timestamptz
+}
+
+model DailyAggregate {
+  site_id      String
+  date         DateTime @db.Date
+  total_views  Int      @default(0)
+  unique_users Int      @default(0)
+
+  @@id([site_id, date])
+}
+
+model PathView {
+  site_id String
+  date    DateTime @db.Date
+  path    String
+  views   Int      @default(0)
+
+  @@id([site_id, date, path])
+}

@@ -1,0 +1,20 @@
+{
+  "name": "worker-service",
+  "version": "1.0.0",
+  "description": "Event processing worker for the analytics platform",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^4.8.0",
+    "bullmq": "^3.10.1",
+    "dotenv": "^16.0.3",
+    "redis": "^4.5.1"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20",
+    "prisma": "^4.8.0"
+  }
+}

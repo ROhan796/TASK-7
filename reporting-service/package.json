@@ -1,0 +1,19 @@
+{
+  "name": "reporting-service",
+  "version": "1.0.0",
+  "description": "Analytics reporting service for the event analytics platform",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^4.8.0",
+    "express": "^4.18.2",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20",
+    "prisma": "^4.8.0"
+  }
+}
